@@ -6,7 +6,7 @@ Authors@R:
     person("Hanno", "Hilbig", , "hhilbig@ucdavis.edu", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-5849-9172"))
 Description: Provides tools to download datasets of German elections
-    covering local, state, federal, mayoral, Landrat, European Parliament, and
+    covering local, state, federal, mayoral, 'Landrat', European Parliament, and
     county (Kreistag) elections from 1945 to 2026; coverage varies by election
     type. The package supplies turnout, vote
     shares, and derived indicators at the municipal and county level, including
