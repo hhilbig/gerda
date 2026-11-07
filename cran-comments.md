@@ -20,10 +20,10 @@ signature or behaviour.
 - Local: macOS 26.6 (arm64), R 4.5.2 — `R CMD check --as-cran`: 0 errors,
   0 warnings, 1 note (local HTML Tidy too old to validate the HTML manual; a
   property of the check machine, not the package).
-- win-builder (R-devel, 2026-11-06 r90845 ucrt): 1 note, "Possibly misspelled
-  words in DESCRIPTION: Landrat". Landrat is the German name of the elected
-  county executive office whose elections the package covers. It is now in
-  single quotes; the package is otherwise unchanged from the checked tarball.
+- win-builder (R-devel, 2026-11-06 r90845 ucrt): Status OK. A first run flagged
+  "Landrat" (the German name of the elected county executive office whose
+  elections the package covers) as possibly misspelled; it is now in single
+  quotes and the re-run was clean.
 
 ## R CMD check results
 
