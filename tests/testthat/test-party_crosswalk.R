@@ -165,3 +165,16 @@ test_that("party_crosswalk specific party mappings", {
     expect_true(all(!is.na(lr_scores)))
     expect_true(all(lr_scores >= 0 & lr_scores <= 10)) # Typical left-right scale
 })
+
+test_that("parties ParlGov does not cover return names but NA attributes", {
+    expect_equal(party_crosswalk(c("bsw", "werteunion"), "party_name_short"),
+                 c("BSW", "WerteUnion"))
+    expect_equal(party_crosswalk(c("bsw", "werteunion"), "left_right"),
+                 c(NA_real_, NA_real_))
+    expect_equal(party_crosswalk(c("bsw", "werteunion"), "family_name"),
+                 c(NA_character_, NA_character_))
+})
+
+test_that("AfD left_right matches the current ParlGov value", {
+    expect_equal(party_crosswalk("afd", "left_right"), 8.8)
+})

@@ -28,7 +28,7 @@ test_that("catalog metadata values are in their allowed sets", {
     expect_true(all(cat$geographic_level %in%
         c("municipality", "county", "wahlkreis", "person")))
     expect_true(all(cat$boundary %in% c(
-        "unharmonized", "harmonized", "current", "raw",
+        "unharmonized", "harmonized", "raw",
         "2021", "2023", "2025", NA_character_
     )))
     expect_true(all(cat$formats %in% c("csv,rds", "rds")))
@@ -77,4 +77,60 @@ test_that("gerda_data_list() exposes structured metadata columns", {
     ) %in% colnames(dl)))
     # The internal-only `path` column is not surfaced to users.
     expect_false("path" %in% colnames(dl))
+})
+
+test_that("catalog year ranges match the files (pinned 2026-11-06)", {
+    # Ranges read from each file's election_year on 2026-11-06. Update this
+    # table, and the matching description text, when upstream coverage changes.
+    expected <- list(
+        municipal_unharm = c(1969, 2026), municipal_harm = c(1990, 2026),
+        municipal_harm_25 = c(1969, 2026),
+        state_unharm = c(1946, 2026), state_harm = c(1946, 2025),
+        state_harm_21 = c(1990, 2026), state_harm_23 = c(1990, 2026),
+        state_harm_25 = c(1990, 2026),
+        federal_cty_unharm = c(1953, 2025), federal_cty_harm = c(1990, 2025),
+        county_elec_unharm = c(1948, 2026), county_elec_harm_21_cty = c(1990, 2026),
+        county_elec_harm_21_muni = c(1991, 2026),
+        european_muni_unharm = c(2009, 2024), european_muni_harm = c(2009, 2024),
+        mayoral_unharm = c(1945, 2026), mayoral_harm = c(1945, 2026),
+        mayoral_candidates = c(1945, 2026), mayor_panel = c(1945, 2026),
+        mayor_panel_harm = c(1945, 2026), mayor_panel_annual = c(1945, 2026),
+        mayor_panel_annual_harm = c(1945, 2026)
+    )
+    cat <- gerda_catalog()
+    for (nm in names(expected)) {
+        row <- cat[cat$data_name == nm, ]
+        expect_equal(c(row$year_start, row$year_end), as.integer(expected[[nm]]),
+                     label = nm)
+        # The description states the same range.
+        expect_true(grepl(paste0(expected[[nm]][1], "-", expected[[nm]][2]),
+                          row$description, fixed = TRUE), label = nm)
+    }
+})
+
+test_that("year ranges in descriptions agree with year_start/year_end", {
+    cat <- gerda_catalog()
+    both <- !is.na(cat$year_start) & !is.na(cat$year_end) &
+        cat$year_start != cat$year_end
+    span <- paste0(cat$year_start[both], "-", cat$year_end[both])
+    expect_true(all(mapply(grepl, span, cat$description[both], fixed = TRUE)),
+                info = paste(cat$data_name[both][!mapply(grepl, span,
+                             cat$description[both], fixed = TRUE)], collapse = ", "))
+})
+
+test_that("catalog year ranges match the published files", {
+    skip_on_cran()
+    skip_if_offline()
+    skip_if_not(identical(Sys.getenv("GERDA_TEST_YEARS"), "true"),
+                "Set GERDA_TEST_YEARS=true to download every dataset (~200 MB).")
+    cat <- gerda_catalog()
+    cat <- cat[!is.na(cat$year_start) & !is.na(cat$year_end), ]
+    for (i in seq_len(nrow(cat))) {
+        d <- load_gerda_web(cat$data_name[i], file_format = "rds", on_error = "stop")
+        ycol <- intersect(c("election_year", "year"), names(d))[1]
+        if (is.na(ycol)) next
+        yrs <- range(as.integer(d[[ycol]]), na.rm = TRUE)
+        expect_equal(yrs, c(cat$year_start[i], cat$year_end[i]),
+                     label = cat$data_name[i])
+    }
 })

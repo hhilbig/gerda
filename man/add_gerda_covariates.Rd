@@ -11,9 +11,9 @@ add_gerda_covariates(election_data, unmatched = "warn")
 contain a column with county or municipal codes (see Details) and
 \code{election_year}.}
 
-\item{unmatched}{How to handle rows within the 1995-2022 INKAR coverage
+\item{unmatched}{How to handle rows within the 1995-2023 INKAR coverage
 window whose join keys do not match. One of \code{"warn"} (default), \code{"error"},
-or \code{"ignore"}. Rows outside 1995-2022 are reported separately and do not
+or \code{"ignore"}. Rows outside 1995-2023 are reported separately and do not
 trigger this action.}
 }
 \value{
@@ -67,11 +67,14 @@ same county receive identical covariate values
 
 \subsection{Data Availability}{
 
-Covariates are available from 1995-2022. For GERDA federal elections:
+Covariates are available from 1995-2023; the last year varies by variable
+(see \code{gerda_covariates_codebook()}). For GERDA federal elections:
 \itemize{
 \item Elections 1990, 1994: No covariates (before 1995)
 \item Elections 1998-2021: Covariates available
+\item Election 2025: No covariates (after 2023)
 }
+State and local elections up to 2023 are covered.
 }
 
 \subsection{Missing Data}{

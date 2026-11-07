@@ -153,7 +153,7 @@ stopifnot(
 saveRDS(join_report, "data/derived/gerda_join_diagnostics.rds")
 ```
 
-For INKAR covariates, election years outside 1995–2022 are retained with
+For INKAR covariates, election years outside 1995–2023 are retained with
 missing joined values and reported as `outside_coverage_rows`; they are not
 treated as unexpected matches. `unmatched = "error"` still stops on valid-year
 keys that fail to match and on missing join keys in any year. The other modes

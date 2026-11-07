@@ -1,6 +1,24 @@
-# gerda 0.8.1.9000 (development)
+# gerda 0.8.2
 
 * Corrected the catalog year range for `ltw_wkr_unharm` and `ltw_wkr_unharm_long` to 1980-2026. The upstream data added 28 historical state elections at the Wahlkreis level in August 2026 (Saarland from 1980; most states from the 1990s or 2000s); the data itself is unchanged by this package update.
+* Corrected the year ranges that `gerda_data_list()` reports, which were shorter than the data. Every corrected range was read from the file on 2026-11-06. The downloads themselves are unchanged.
+  * Federal, county level: `federal_cty_unharm` 1953-2025 and `federal_cty_harm` 1990-2025 (previously listed as ending in 2021).
+  * State: `state_unharm` 1946-2026 (previously 2006-2019); `state_harm_21`, `state_harm_23` and `state_harm_25` 1990-2026. The legacy `state_harm` file now covers 1946-2025 and is marked as kept for backward compatibility; use `state_harm_21` or `state_harm_25` instead.
+  * Municipal: `municipal_unharm` and `municipal_harm_25` 1969-2026.
+  * Ranges added where none were listed: European 2009-2024; Kreistag `county_elec_unharm` 1948-2026, `county_elec_harm_21_cty` 1990-2026, `county_elec_harm_21_muni` 1991-2026; all mayoral files and `landrat_candidates` 1945-2026.
+  * Descriptions of the crosswalks and crosswalk covariates now state the years they cover (`ags_area_pop_emp` and `cty_area_pop_emp` run through 2024).
+* The `boundary` column now names the 2021 target for files previously labelled `harmonized` or `current`: `municipal_harm`, `federal_cty_harm`, `european_muni_harm`, `mayoral_harm`, `mayor_panel_harm`, `mayor_panel_annual_harm` and `county_council_seats`. The value `current` is no longer used. Code that filters `gerda_data_list()` on `boundary == "harmonized"` or `"current"` needs updating.
+* `party_crosswalk()` now recognises `bsw` and `werteunion`, which appear in recent federal, state, municipal, European and Kreistag files. ParlGov does not cover either party, so only the name destinations are filled (BSW under its official name since 1 October 2026, "Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft"); party family, ideology scales and identifiers stay `NA`.
+* Refreshed the ParlGov values in the party lookup table (2026-11-06). The only change is AfD `left_right`, now 8.8 (was 8.7).
+## Updated Data
+
+* The bundled INKAR county covariates (`gerda_covariates()`, `add_gerda_covariates()`) now come from the INKAR 2025 edition (BBSR, August 2025) and run from 1995 to 2023 (previously 2022; 11,600 rows). The same 30 variables, names and units are kept. Most variables gain one year. A few gain more: municipal debt and tax revenue now reach 2023 (were 2019), childcare 2023 (was 2020), unemployment, purchasing power and low-income households 2023 (were 2021). Physician and GP density still end in 2022. Elections in 2023 now receive covariates, and 2022 elections gain the variables that previously ended in 2021; the 2025 federal election still falls outside the coverage window.
+* BBSR revised some earlier values in this edition: every population-based variable for 2022 (median change below 2% for most, about 6% for `share_foreign`), GDP and sector shares for 2000-2021, and asking rents (`rent_level`) for all years (yearly means change by less than 1%). Results that use these covariates can change slightly. `missing_pct` in `gerda_covariates_codebook()` is recomputed over the longer panel.
+
+## Documentation
+
+* README: the coverage list now states the year range of each election type.
+* New tests pin the catalog year ranges and check that each description states the same range as `year_start`/`year_end`. An opt-in online test (`GERDA_TEST_YEARS=true`) compares the catalog with every published file.
 
 # gerda 0.8.1
 

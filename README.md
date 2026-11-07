@@ -2,18 +2,18 @@
 
 This R package provides data on German elections since 1945, together with helpers for merging socioeconomic covariates. Its downloadable catalog contains 47 datasets covering:
 
-- federal elections at the municipality and county level (1953–2025)
+- federal elections at the municipality level (1980–2025) and the county level (1953–2025)
 - federal elections at the constituency (Wahlkreis) level (2002–2025), plus a 2021→2025 constituency crosswalk
-- state (Landtag) elections at the municipality and constituency (Wahlkreis) levels
-- local (municipal) elections (1984–2026), unharmonized and harmonized; the unharmonized file includes council seat counts
-- county (Kreistag) elections, plus a county council seat composition panel (2008–2025)
-- European Parliament elections at the municipal level
-- mayoral elections: results, candidates, and person- and municipality-level panels
-- Landrat (county executive) elections: results and candidate-level data
+- state (Landtag) elections at the municipality level (1946–2026; harmonized files 1990–2026) and the constituency (Wahlkreis) level (1980–2026)
+- local (municipal) elections (1969–2026), unharmonized and harmonized; the unharmonized file includes council seat counts
+- county (Kreistag) elections (1948–2026), plus a county council seat composition panel (2008–2025)
+- European Parliament elections at the municipal level (2009–2024)
+- mayoral elections (1945–2026): results, candidates, and person- and municipality-level panels
+- Landrat (county executive) elections (1945–2026): results and candidate-level data
 - AGS and county crosswalks between boundary vintages (1990 through 2025)
 - municipality and county crosswalk covariates
 
-The package also bundles INKAR county covariates (1995–2022), Zensus 2022 municipality data, and a ParlGov party crosswalk.
+The package also bundles INKAR county covariates (1995–2023), Zensus 2022 municipality data, and a ParlGov party crosswalk.
 
 GERDA was compiled by Vincent Heddesheimer, Florian Sichart, Andreas Wiedemann, and Hanno Hilbig. See the [GERDA website](https://www.german-elections.com) and the accompanying publication: [doi.org/10.1038/s41597-025-04811-5](https://doi.org/10.1038/s41597-025-04811-5). The package is under active development; comments and bug reports are welcome at <hhilbig@ucdavis.edu> or via GitHub issues.
 
@@ -103,13 +103,13 @@ stopifnot(
 The join helpers require five-digit county codes and eight-digit municipality
 AGS codes to be character vectors, so lost leading zeros cannot pass silently.
 They also reject duplicate reference keys, output-column conflicts, and row
-expansion. INKAR years outside 1995--2022 are reported separately from
+expansion. INKAR years outside 1995--2023 are reported separately from
 unexpected unmatched keys. Use `unmatched = "error"` in unattended scripts and
 inspect `gerda_join_diagnostics()` immediately after joining.
 
-## County covariates (INKAR, 1995–2022)
+## County covariates (INKAR, 1995–2023)
 
-`add_gerda_covariates()` appends 30 county-level indicators to federal, state, or local election data. Variables cover demographics, GDP and sectoral structure, unemployment (overall, youth, long-term), education, income, healthcare, childcare, housing, transport, and municipal public finances. Coverage is strongest for 1998–2021; newer indicators are available only for recent years. Use `gerda_covariates_codebook()` for per-variable detail including original INKAR codes and missing-data rates.
+`add_gerda_covariates()` appends 30 county-level indicators to federal, state, or local election data. Variables cover demographics, GDP and sectoral structure, unemployment (overall, youth, long-term), education, income, healthcare, childcare, housing, transport, and municipal public finances. The data come from the INKAR 2025 edition. Most indicators run to 2022 or 2023, so federal elections 1998–2021 and state and local elections up to 2023 are covered; the 2025 federal election is not. Newer indicators start only in the 2000s or 2010s. Use `gerda_covariates_codebook()` for per-variable detail including original INKAR codes and missing-data rates.
 
 ## Zensus 2022 (municipality-level)
 

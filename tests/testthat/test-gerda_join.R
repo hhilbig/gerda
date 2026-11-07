@@ -127,13 +127,13 @@ test_that("covariate joins distinguish years outside INKAR coverage", {
   real_county <- covs$county_code[[1]]
   input <- data.frame(
     county_code = rep(real_county, 3),
-    election_year = c(1994, 2020, 2023)
+    election_year = c(1994, 2020, 2025)
   )
 
   result <- NULL
   expect_message(
     result <- add_gerda_covariates(input, unmatched = "error"),
-    "2 row\\(s\\) across 1 unit\\(s\\) fall outside the 1995-2022"
+    "2 row\\(s\\) across 1 unit\\(s\\) fall outside the 1995-2023"
   )
   diagnostics <- gerda_join_diagnostics(result)
 
@@ -145,8 +145,8 @@ test_that("covariate joins distinguish years outside INKAR coverage", {
   expect_equal(diagnostics$outside_coverage_units, 1L)
   expect_equal(diagnostics$eligible_match_rate, 1)
   expect_equal(diagnostics$coverage_start, 1995L)
-  expect_equal(diagnostics$coverage_end, 2022L)
-  expect_equal(diagnostics$outside_coverage_years[[1]], c(1994L, 2023L))
+  expect_equal(diagnostics$coverage_end, 2023L)
+  expect_equal(diagnostics$outside_coverage_years[[1]], c(1994L, 2025L))
 })
 
 test_that("unmatched controls warning, error, and ignore behavior", {

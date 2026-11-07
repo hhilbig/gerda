@@ -26,6 +26,11 @@ Creates a crosswalk between GERDA party names and ParlGov's \code{view_party} at
 If a party name is not found, the corresponding output element is \code{NA}. This function
 expects GERDA party names (lowercase, underscores); other naming schemes will mostly
 return \code{NA}.
+
+Many smaller parties, and the newer parties BSW and WerteUnion, are not in
+ParlGov. For these, the name destinations are filled where known, but every
+ParlGov attribute (party family, ideology scales, identifiers) is \code{NA}. ParlGov
+values were last refreshed on 2026-11-06.
 }
 \examples{
 party_crosswalk(c("cdu", "spd", "linke_pds", NA), "left_right")

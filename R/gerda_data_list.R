@@ -7,7 +7,7 @@
 #' In addition to downloadable datasets, the package includes bundled
 #' covariate data accessible via dedicated functions:
 #' \itemize{
-#'   \item \code{\link{gerda_covariates}}: County-level INKAR covariates (1995-2022)
+#'   \item \code{\link{gerda_covariates}}: County-level INKAR covariates (1995-2023)
 #'   \item \code{\link{gerda_census}}: Municipality-level Census 2022 data
 #' }
 #'
@@ -20,7 +20,7 @@
 #'   \item{year_start, year_end}{Election year range, or `NA` where the
 #'     dataset has no explicit stated span (e.g. crosswalks and covariates).}
 #'   \item{boundary}{Harmonization target (`unharmonized`, `harmonized`,
-#'     `current`, `raw`, `2021`, `2023`, `2025`, or `NA`).}
+#'     `raw`, `2021`, `2023`, `2025`, or `NA`).}
 #'   \item{formats}{Available download formats (`"csv,rds"` or `"rds"`).}
 #'   \item{candidate_info}{`TRUE` if the dataset includes person-level
 #'     candidate / office-holder identities.}

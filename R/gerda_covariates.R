@@ -12,8 +12,8 @@
 #' \strong{Note}: These covariates are at the county (Kreis) level and should be
 #' merged with county-level GERDA data (e.g., \code{federal_cty_harm}).
 #'
-#' @return A data frame with 11,200 rows and 32 columns containing county-level
-#'   covariates for 400 German counties from 1995 to 2022. See
+#' @return A data frame with 11,600 rows and 32 columns containing county-level
+#'   covariates for 400 German counties from 1995 to 2023 (INKAR 2025 edition). See
 #'   \code{\link{gerda_covariates_codebook}} for variable descriptions.
 #'
 #' @details
@@ -121,9 +121,9 @@ gerda_covariates_codebook <- function() {
 #' @param election_data A data frame containing GERDA election data. Must
 #'   contain a column with county or municipal codes (see Details) and
 #'   \code{election_year}.
-#' @param unmatched How to handle rows within the 1995-2022 INKAR coverage
+#' @param unmatched How to handle rows within the 1995-2023 INKAR coverage
 #'   window whose join keys do not match. One of `"warn"` (default), `"error"`,
-#'   or `"ignore"`. Rows outside 1995-2022 are reported separately and do not
+#'   or `"ignore"`. Rows outside 1995-2023 are reported separately and do not
 #'   trigger this action.
 #'
 #' @return The input data frame with additional columns for all 30 county-level
@@ -151,11 +151,14 @@ gerda_covariates_codebook <- function() {
 #' }
 #'
 #' ## Data Availability
-#' Covariates are available from 1995-2022. For GERDA federal elections:
+#' Covariates are available from 1995-2023; the last year varies by variable
+#' (see \code{gerda_covariates_codebook()}). For GERDA federal elections:
 #' \itemize{
 #'   \item Elections 1990, 1994: No covariates (before 1995)
 #'   \item Elections 1998-2021: Covariates available
+#'   \item Election 2025: No covariates (after 2023)
 #' }
+#' State and local elections up to 2023 are covered.
 #'
 #' ## Missing Data
 #' Some covariates have missing values. Use \code{gerda_covariates_codebook()}

@@ -144,7 +144,7 @@ Three things to watch for when joining manually:
 
 ## County-Level Covariates
 
-The `gerda` package includes county-level socioeconomic and demographic covariates from INKAR (Indikatoren und Karten zur Raum- und Stadtentwicklung). These covariates can be easily merged with GERDA election data to enrich your analyses. INKAR data is available from 1995 to 2022, so covariates can be matched to federal elections from 1998 onwards (earlier elections fall outside the INKAR coverage window).
+The `gerda` package includes county-level socioeconomic and demographic covariates from INKAR (Indikatoren und Karten zur Raum- und Stadtentwicklung). These covariates can be easily merged with GERDA election data to enrich your analyses. INKAR data (2025 edition) is available from 1995 to 2023, so covariates can be matched to federal elections from 1998 to 2021 and to state and local elections up to 2023. The 1990, 1994 and 2025 federal elections fall outside the INKAR coverage window.
 
 ### Quick Start
 
@@ -170,7 +170,7 @@ Under the hood, `add_gerda_covariates()` merges on county code and election year
 - Performs a left join, so all election rows are kept and covariates are added where available
 - Validates that the required columns (`county_code` or `ags`, and `election_year`) are present
 - Rejects malformed or numeric identifiers, duplicate reference keys, output-column conflicts, and row expansion
-- Reports unexpected unmatched keys separately from election years outside the 1995-2022 INKAR coverage window
+- Reports unexpected unmatched keys separately from election years outside the 1995-2023 INKAR coverage window
 
 The default `unmatched = "warn"` retains unexpected unmatched rows with missing
 joined values and reports exact row and unit counts. Use `"error"` in automated
@@ -228,8 +228,8 @@ merged <- elections %>%
 ### Data Coverage
 
 - **Counties**: 400 German counties (Kreise)
-- **Time period**: 1995-2022 (annual data)
-- **Election coverage**: Elections from 1998 onwards have covariate data
+- **Time period**: 1995-2023 (annual data; the last year varies by variable)
+- **Election coverage**: Elections from 1998 to 2023 have covariate data
 
 Coverage varies by variable: core indicators (demographics, economy, labor market) are available for all 7 federal election years (1998-2021). Newer INKAR indicators (e.g., childcare, some healthcare variables) are available for 2-3 recent elections only. Consult the codebook's `missing_pct` column to check per-variable availability before analysis.
 

@@ -7,8 +7,8 @@
 gerda_covariates()
 }
 \value{
-A data frame with 11,200 rows and 32 columns containing county-level
-covariates for 400 German counties from 1995 to 2022. See
+A data frame with 11,600 rows and 32 columns containing county-level
+covariates for 400 German counties from 1995 to 2023 (INKAR 2025 edition). See
 \code{\link{gerda_covariates_codebook}} for variable descriptions.
 }
 \description{

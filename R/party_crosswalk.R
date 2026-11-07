@@ -6,6 +6,11 @@
 #' expects GERDA party names (lowercase, underscores); other naming schemes will mostly
 #' return `NA`.
 #'
+#' Many smaller parties, and the newer parties BSW and WerteUnion, are not in
+#' ParlGov. For these, the name destinations are filled where known, but every
+#' ParlGov attribute (party family, ideology scales, identifiers) is `NA`. ParlGov
+#' values were last refreshed on 2026-11-06.
+#'
 #' @param party_gerda A character vector containing the GERDA party names to be converted.
 #' @param destination A single string naming the target column. Available destinations:
 #'   \itemize{
