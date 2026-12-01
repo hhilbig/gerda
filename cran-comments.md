@@ -1,29 +1,21 @@
-# cran-comments.md — gerda 0.8.2
+# cran-comments.md — gerda 0.8.3
 
 ## Purpose of this release
 
-A metadata and internal-data update. No exported function changed its
-signature or behaviour.
+A catalog update. No exported function changed its signature or behaviour.
 
-- The dataset catalog returned by `gerda_data_list()` reported year ranges
-  shorter than the data the package downloads (for example, state elections
-  listed as 2006-2019 although the files cover 1946-2026). The ranges and
-  boundary labels now match the published files.
-- The bundled county covariates (internal data) are rebuilt from the 2025
-  edition of INKAR and now cover 1995-2023 (previously 1995-2022).
-- The internal party lookup table used by `party_crosswalk()` gains two
-  parties and one refreshed ParlGov value.
-- DESCRIPTION, README and documentation now state the current coverage.
+- The dataset catalog returned by `gerda_data_list()` gains three federal
+  municipal-level datasets that use an alternative allocation of joint mail-in
+  votes (`federal_muni_unharm_raked`, `federal_muni_harm_21_raked`,
+  `federal_muni_harm_25_raked`). The catalog now lists 50 datasets.
+- The agent-workflow vignette's catalog filter excludes the new files so that
+  it still selects a single default dataset.
 
 ## Test environments
 
 - Local: macOS 26.6 (arm64), R 4.5.2 — `R CMD check --as-cran`: 0 errors,
   0 warnings, 1 note (local HTML Tidy too old to validate the HTML manual; a
   property of the check machine, not the package).
-- win-builder (R-devel, 2026-11-06 r90845 ucrt): Status OK. A first run flagged
-  "Landrat" (the German name of the elected county executive office whose
-  elections the package covers) as possibly misspelled; it is now in single
-  quotes and the re-run was clean.
 
 ## R CMD check results
 
@@ -44,7 +36,7 @@ network requests and writes nothing outside `tempdir()`.
 
 ## Reverse dependencies
 
-No reverse dependencies on CRAN. Confirmed on 2026-11-06:
+No reverse dependencies on CRAN. Confirmed on 2026-12-01:
 
 ```r
 tools::package_dependencies("gerda", reverse = TRUE,
