@@ -1,3 +1,7 @@
+# gerda 0.8.3
+
+* Added three federal municipal-level datasets with an alternative allocation of joint mail-in votes: `federal_muni_unharm_raked`, `federal_muni_harm_21_raked` and `federal_muni_harm_25_raked`. Municipalities without their own mail-in district share a joint district. The default files give each member municipality the district's mail-in party shares; the `_raked` files split each member's mail-in votes across parties by iterative proportional fitting, starting from the member's in-person shares, so that district party totals are kept. Turnout, eligible voters and valid votes are identical to the default files. The default files are unchanged and remain the version described in the GERDA data paper.
+
 # gerda 0.8.2
 
 * Corrected the catalog year range for `ltw_wkr_unharm` and `ltw_wkr_unharm_long` to 1980-2026. The upstream data added 28 historical state elections at the Wahlkreis level in August 2026 (Saarland from 1980; most states from the 1990s or 2000s); the data itself is unchanged by this package update.

@@ -23,7 +23,10 @@ catalog_datasets <- list(
         "federal_muni_raw",
         "federal_muni_unharm",
         "federal_muni_harm_21",
-        "federal_muni_harm_25"
+        "federal_muni_harm_25",
+        "federal_muni_unharm_raked",
+        "federal_muni_harm_21_raked",
+        "federal_muni_harm_25_raked"
     ),
     federal_cty = c(
         "federal_cty_unharm",
