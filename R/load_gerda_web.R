@@ -117,6 +117,22 @@ load_gerda_web <- function(file_name,
 
     # Check if file_name is in data_dict
 
+    # The `_raked` federal files of gerda 0.8.3 became the default files in the
+    # December 2026 data release; load the default file instead.
+    if (file_name %in% c("federal_muni_unharm_raked",
+                         "federal_muni_harm_21_raked",
+                         "federal_muni_harm_25_raked")) {
+        new_name <- sub("_raked$", "", file_name)
+        warning(
+            "'", file_name, "' is no longer a separate dataset: since the December 2026 ",
+            "data release the default file '", new_name, "' uses the raked allocation ",
+            "of joint mail-in votes. Loading '", new_name, "' instead. The earlier ",
+            "rule is available as '", new_name, "_proportional'.",
+            call. = FALSE
+        )
+        file_name <- new_name
+    }
+
     if (!file_name %in% data_dictionary$data_name) {
         # Special handling for deprecated federal_muni_harm dataset
         if (file_name == "federal_muni_harm") {

@@ -101,6 +101,24 @@ test_that("on_error = 'stop' converts warnings into errors", {
     )
 })
 
+test_that("0.8.3 _raked names load the default file with a warning", {
+    # Offline: the download is mocked, and the requested URL is recorded.
+    urls <- character()
+    local_mocked_bindings(fetch_to_file = function(url, dest, ...) {
+        urls <<- c(urls, url)
+        saveRDS(data.frame(x = 1), dest)
+        list(success = TRUE, message = NULL)
+    })
+    for (nm in c("federal_muni_unharm", "federal_muni_harm_21", "federal_muni_harm_25")) {
+        expect_warning(
+            res <- load_gerda_web(paste0(nm, "_raked"), cache = FALSE),
+            "no longer a separate dataset"
+        )
+        expect_s3_class(res, "data.frame")
+        expect_true(endsWith(utils::tail(urls, 1), paste0("/", nm, ".rds")))
+    }
+})
+
 test_that("on_error argument is validated", {
     expect_error(
         load_gerda_web("municipal_harm", on_error = "explode"),

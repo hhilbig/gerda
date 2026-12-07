@@ -1,49 +1,28 @@
-# cran-comments.md — gerda 0.8.3
+# cran-comments.md — gerda 0.8.4
 
 ## Purpose of this release
 
-A catalog update. No exported function changed its signature or behaviour.
+A catalog and lookup-table update following the December 2026 GERDA data
+release. No exported function changed its signature.
 
-- The dataset catalog returned by `gerda_data_list()` gains three federal
-  municipal-level datasets that use an alternative allocation of joint mail-in
-  votes (`federal_muni_unharm_raked`, `federal_muni_harm_21_raked`,
-  `federal_muni_harm_25_raked`). The catalog now lists 50 datasets.
-- The agent-workflow vignette's catalog filter excludes the new files so that
-  it still selects a single default dataset.
+- `gerda_data_list()` lists 58 datasets (was 50): new first-vote files and
+  `_proportional` versions of the federal and European municipal files. The
+  three `_raked` names of 0.8.3 now load the default file with a warning.
+- `party_crosswalk()` gains three PolPaL ID destinations; the internal lookup
+  table in `R/sysdata.rda` has 121 rows (was 117).
 
 ## Test environments
 
-- Local: macOS 26.6 (arm64), R 4.5.2 — `R CMD check --as-cran`: 0 errors,
-  0 warnings, 1 note (local HTML Tidy too old to validate the HTML manual; a
-  property of the check machine, not the package).
+- Local: macOS 26.6 (arm64), R 4.5.2 — `R CMD check --as-cran`: see below.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes expected on CRAN. The CRAN incoming
-feasibility check passes locally.
+0 errors | 0 warnings | 0 notes expected on CRAN.
 
 ## Network-dependent tests and examples
 
 Tests that exercise `load_gerda_web()` download datasets from GitHub
 (<https://github.com/awiedem/german_election_data>) and are guarded with
-`skip_on_cran()`, so CRAN check farms do not hit the network. A new test that
+`skip_on_cran()`, so CRAN check farms do not hit the network. The test that
 compares the catalog with every published file is additionally opt-in
-(`GERDA_TEST_YEARS=true`). Parameter-validation, fuzzy-matching,
-catalog-structure, cache-helper, join diagnostic, and party-crosswalk tests run
-on CRAN and use a temporary `R_USER_CACHE_DIR`. Every example that calls
-`load_gerda_web()` is wrapped in `\dontrun{}`, so checking the package makes no
-network requests and writes nothing outside `tempdir()`.
-
-## Reverse dependencies
-
-No reverse dependencies on CRAN. Confirmed on 2026-12-01:
-
-```r
-tools::package_dependencies("gerda", reverse = TRUE,
-                            db = available.packages())$gerda
-#> character(0)
-```
-
-## Contact
-
-Maintainer: Hanno Hilbig <hhilbig@ucdavis.edu>
+(`GERDA_TEST_YEARS=true`).

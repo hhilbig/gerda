@@ -116,7 +116,7 @@ test_that("party_crosswalk works with different destination columns", {
     )
     destinations_num <- c(
         "left_right", "state_market", "liberty_authority",
-        "eu_anti_pro", "country_id", "party_id"
+        "eu_anti_pro", "country_id", "party_id", "polpal_id"
     )
 
     # Test character destinations
@@ -177,4 +177,24 @@ test_that("parties ParlGov does not cover return names but NA attributes", {
 
 test_that("AfD left_right matches the current ParlGov value", {
     expect_equal(party_crosswalk("afd", "left_right"), 8.8)
+})
+
+test_that("party_crosswalk returns PolPaL IDs", {
+    ids <- party_crosswalk(c("cdu", "grune", "dkp", "kpd", "unknown"), "polpal_id")
+    expect_equal(ids, c(1375, 1816, 9629, NA, NA))
+    expect_true(is.double(ids))
+    expect_true(is.double(party_crosswalk("cdu", "polpal_id")))
+
+    # Columns that hold two parties in different years
+    split <- c("grune", "linke_pds", "die_grauen")
+    expect_equal(party_crosswalk(split, "polpal_id_earlier"), c(10, 86, 1652))
+    expect_equal(party_crosswalk(split, "polpal_id_since"), c(1994, 2009, 2017))
+    expect_true(is.na(party_crosswalk("cdu", "polpal_id_since")))
+})
+
+test_that("party_crosswalk ParlGov IDs", {
+    # ParlGov has no DKP; dkp no longer maps to the KPD (ParlGov 649)
+    expect_true(is.na(party_crosswalk("dkp", "party_id")))
+    # b90_gr is the 1990 East German list, not Buendnis 90/Die Gruenen
+    expect_equal(party_crosswalk(c("b90_gr", "grune"), "party_id"), c(255, 772))
 })

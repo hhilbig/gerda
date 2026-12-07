@@ -24,9 +24,15 @@ catalog_datasets <- list(
         "federal_muni_unharm",
         "federal_muni_harm_21",
         "federal_muni_harm_25",
-        "federal_muni_unharm_raked",
-        "federal_muni_harm_21_raked",
-        "federal_muni_harm_25_raked"
+        "federal_muni_unharm_first",
+        "federal_muni_harm_21_first",
+        "federal_muni_harm_25_first",
+        "federal_muni_unharm_proportional",
+        "federal_muni_harm_21_proportional",
+        "federal_muni_harm_25_proportional",
+        "federal_muni_unharm_first_proportional",
+        "federal_muni_harm_21_first_proportional",
+        "federal_muni_harm_25_first_proportional"
     ),
     federal_cty = c(
         "federal_cty_unharm",
@@ -45,7 +51,9 @@ catalog_datasets <- list(
     ),
     european = c(
         "european_muni_unharm",
-        "european_muni_harm"
+        "european_muni_harm",
+        "european_muni_unharm_proportional",
+        "european_muni_harm_proportional"
     ),
     mayoral = c(
         "mayoral_unharm",

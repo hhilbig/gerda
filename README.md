@@ -1,9 +1,9 @@
 # GERDA: German Election Data for R
 
-This R package provides data on German elections since 1945, together with helpers for merging socioeconomic covariates. Its downloadable catalog contains 50 datasets covering:
+This R package provides data on German elections since 1945, together with helpers for merging socioeconomic covariates. Its downloadable catalog contains 58 datasets covering:
 
-- federal elections at the municipality level (1980–2025) and the county level (1953–2025)
-- federal elections at the constituency (Wahlkreis) level (2002–2025), plus a 2021→2025 constituency crosswalk
+- federal elections at the municipality level (1980–2025; second votes, and first votes except 1987) and the county level (1953–2025)
+- federal elections at the constituency (Wahlkreis) level (1949–2025), plus a 2021→2025 constituency crosswalk
 - state (Landtag) elections at the municipality level (1946–2026; harmonized files 1990–2026) and the constituency (Wahlkreis) level (1980–2026)
 - local (municipal) elections (1969–2026), unharmonized and harmonized; the unharmonized file includes council seat counts
 - county (Kreistag) elections (1948–2026), plus a county council seat composition panel (2008–2025)
@@ -13,7 +13,7 @@ This R package provides data on German elections since 1945, together with helpe
 - AGS and county crosswalks between boundary vintages (1990 through 2025)
 - municipality and county crosswalk covariates
 
-The package also bundles INKAR county covariates (1995–2023), Zensus 2022 municipality data, and a ParlGov party crosswalk.
+The package also bundles INKAR county covariates (1995–2023), Zensus 2022 municipality data, and a party crosswalk with ParlGov attributes and PolPaL party IDs.
 
 GERDA was compiled by Vincent Heddesheimer, Florian Sichart, Andreas Wiedemann, and Hanno Hilbig. See the [GERDA website](https://www.german-elections.com) and the accompanying publication: [doi.org/10.1038/s41597-025-04811-5](https://doi.org/10.1038/s41597-025-04811-5). The package is under active development; comments and bug reports are welcome at <hhilbig@ucdavis.edu> or via GitHub issues.
 
@@ -54,7 +54,7 @@ Merging helpers:
 
 Party mapping:
 
-- `party_crosswalk(party_gerda, destination)` maps GERDA party names to a column of ParlGov's `view_party` table (e.g. `"left_right"` for ideology scores).
+- `party_crosswalk(party_gerda, destination)` maps GERDA party names to a column of ParlGov's `view_party` table (e.g. `"left_right"` for ideology scores) or to a PolPaL party ID (`"polpal_id"`).
 
 ## Choosing an election dataset
 

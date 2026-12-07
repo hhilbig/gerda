@@ -2,7 +2,16 @@
 % Please edit documentation in R/party_crosswalk.R
 \name{party_crosswalk}
 \alias{party_crosswalk}
-\title{Map GERDA Party Names to ParlGov Attributes}
+\title{Map GERDA Party Names to ParlGov Attributes and PolPaL IDs}
+\source{
+ParlGov: Doering, H., C. Huber and P. Manow (2024). ParlGov 2024 Release. Harvard
+Dataverse. \doi{10.7910/DVN/2VZ5ZC}.
+
+PolPaL: Bederke, P. and L. Kaftan (2026). PolPaL - Political Party Links, snapshot
+of 2026-12-04. \url{https://polpal.org}. Licensed under the Open Data Commons
+Attribution License (ODC-By 1.0): cite PolPaL when you use the \verb{polpal_*}
+destinations.
+}
 \usage{
 party_crosswalk(party_gerda, destination)
 }
@@ -14,18 +23,36 @@ party_crosswalk(party_gerda, destination)
 \item \strong{Names}: \code{party_name}, \code{party_name_ascii}, \code{party_name_short}, \code{party_name_english}
 \item \strong{Party family}: \code{family_name}, \code{family_name_short}
 \item \strong{Ideology scales (ParlGov)}: \code{left_right}, \code{state_market}, \code{liberty_authority}, \code{eu_anti_pro}
-\item \strong{External ideology scores}: \code{cmp}, \code{euprofiler}, \code{ees}, \code{castles_mair}, \code{huber_inglehart}, \code{ray}, \code{benoit_laver}, \code{chess}
-\item \strong{Identifiers}: \code{country_id}, \code{party_id}, \code{family_id}
+\item \strong{IDs in other datasets, as recorded by ParlGov}: \code{cmp}, \code{euprofiler}, \code{ees}, \code{castles_mair}, \code{huber_inglehart}, \code{ray}, \code{benoit_laver}, \code{chess}
+\item \strong{ParlGov IDs}: \code{country_id}, \code{party_id}, \code{family_id}
+\item \strong{PolPaL}: \code{polpal_id}, \code{polpal_id_earlier}, \code{polpal_id_since}
 }}
 }
 \value{
 A vector of the same length as \code{party_gerda} with the mapped values.
 }
 \description{
-Creates a crosswalk between GERDA party names and ParlGov's \code{view_party} attributes.
-If a party name is not found, the corresponding output element is \code{NA}. This function
-expects GERDA party names (lowercase, underscores); other naming schemes will mostly
-return \code{NA}.
+Looks up GERDA party names in a crosswalk to ParlGov's \code{view_party} attributes
+(2024 release) and to PolPaL party IDs (snapshot of 2026-12-04). The crosswalk has
+one row per party column of the federal municipality files. If a party name is not
+found, or the source has no entry for the party, the corresponding output element is
+\code{NA}. This function expects GERDA party names (lowercase, underscores); other naming
+schemes will mostly return \code{NA}.
+}
+\details{
+Six party columns hold one party up to an election and a different party from then
+on: \code{grune} and \code{gruene} (Die Gruenen, then Buendnis 90/Die Gruenen from 1994),
+\code{die_linke} and \code{linke_pds} (PDS, then Die Linke from 2009), and \code{graue} and
+\code{die_grauen} (Die Grauen - Graue Panther, then Die Grauen - Fuer alle Generationen
+from 2017). For these, \code{polpal_id} is the party of the column's latest election,
+\code{polpal_id_earlier} the party before, and \code{polpal_id_since} the first federal
+election year of \code{polpal_id}. The PolPaL ID for a given election year is
+\code{ifelse(!is.na(polpal_id_since) & election_year < polpal_id_since, polpal_id_earlier, polpal_id)}. The rule uses the year only: in 1990, \code{gruene} in
+the unharmonized and harmonized federal files holds the East German list
+Buendnis 90/Gruene (\code{b90_gr}, PolPaL 865) in East German municipalities, and both
+Green lists in Berlin, which is a single row.
+The ParlGov attributes of \code{graue} and \code{die_grauen} describe the Graue Panther and
+do not apply to the 2017 and 2021 votes.
 
 Many smaller parties, and the newer parties BSW and WerteUnion, are not in
 ParlGov. For these, the name destinations are filled where known, but every
@@ -35,5 +62,6 @@ values were last refreshed on 2026-11-06.
 \examples{
 party_crosswalk(c("cdu", "spd", "linke_pds", NA), "left_right")
 party_crosswalk(c("cdu", "afd"), "family_name_short")
+party_crosswalk(c("cdu", "grune", "dkp"), "polpal_id")
 
 }

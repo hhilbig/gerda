@@ -1,3 +1,25 @@
+# gerda 0.8.4
+
+Follows the December 2026 GERDA data release.
+
+## Federal and European data
+
+* The default federal municipal files (`federal_muni_unharm`, `federal_muni_harm_21`, `federal_muni_harm_25`) and European files (`european_muni_unharm`, `european_muni_harm`) now split each joint mail-in district's votes across parties by raking: each member municipality's mail-in votes start from its in-person party shares and are adjusted so that the district's party totals are kept. Earlier releases gave every member the district's party shares; that rule is kept in new `_proportional` files: `federal_muni_unharm_proportional`, `federal_muni_harm_21_proportional`, `federal_muni_harm_25_proportional`, `european_muni_unharm_proportional` and `european_muni_harm_proportional`. Party shares in the default files change; turnout, eligible voters and valid votes do not depend on the rule.
+* The `_raked` files added in 0.8.3 are the same as the new default files and are no longer in the catalog. `load_gerda_web("federal_muni_unharm_raked")` and the two harmonized `_raked` names still work: they warn and load the default file.
+* New first-vote (Erststimme) files: `federal_muni_unharm_first`, `federal_muni_harm_21_first` and `federal_muni_harm_25_first`, with `_proportional` versions of all three. They cover 1980-2025 except 1987 (the official 1987 polling-district file holds second votes only), with one row per municipality and constituency (`wkr_nr`).
+* `federal_muni_harm_21` and `federal_muni_harm_25` now start in 1980 (were 1990). `federal_wkr_unharm` and `federal_wkr_unharm_long` now cover 1949-2025 (were 2002-2025).
+* Second votes: the Feministische Partei DIE FRAUEN (1998-2013) has its own column `die_frauen`; `frauen` is the FRAUENPARTEI (1987, 1990) only.
+* Municipal council files have a new column `seats_total` (council size, excluding the mayor) and `seats_total_source`.
+* The catalog now lists 58 datasets (was 50).
+
+## Party crosswalk
+
+* `party_crosswalk()` has three new destinations with PolPaL party IDs (snapshot of 2026-12-04): `polpal_id`, `polpal_id_earlier` and `polpal_id_since`. PolPaL IDs equal Party Facts IDs where Party Facts has the party, and other party datasets link to them. Six columns hold one party up to an election and a different party from then on (`grune`/`gruene`, `die_linke`/`linke_pds`, `graue`/`die_grauen`); for an election year before `polpal_id_since`, use `polpal_id_earlier`. PolPaL is licensed under ODC-By 1.0: cite it when you use these IDs.
+* The crosswalk now has a row for each of the 121 party columns of the federal municipality files (was 117). The new rows are `bundnis_deutschland`, `mera25`, `pdh` and `verjungungsforschung`.
+* Changed values: `dkp` no longer returns the attributes of the KPD (ParlGov 649); ParlGov does not have the DKP, so all ParlGov destinations are `NA` for it. `b90_gr` now returns the 1990 East German list Bündnis 90/Grüne (ParlGov 255) instead of Bündnis 90/Die Grünen (772); its `left_right` changes from 2.93 to 2.5.
+* New ParlGov matches for `rep`, `dvu`, `bfb`, `bp`, `familie` and `graue`. The ParlGov attributes of `graue` and `die_grauen` describe the Graue Panther and do not apply to their 2017 and 2021 votes, which went to a party founded in 2017.
+* The ParlGov values come from the 2024 release as downloaded in September 2026 and are unchanged for all other parties.
+
 # gerda 0.8.3
 
 * Added three federal municipal-level datasets with an alternative allocation of joint mail-in votes: `federal_muni_unharm_raked`, `federal_muni_harm_21_raked` and `federal_muni_harm_25_raked`. Municipalities without their own mail-in district share a joint district. The default files give each member municipality the district's mail-in party shares; the `_raked` files split each member's mail-in votes across parties by iterative proportional fitting, starting from the member's in-person shares, so that district party totals are kept. Turnout, eligible voters and valid votes are identical to the default files. The default files are unchanged and remain the version described in the GERDA data paper.
