@@ -44,13 +44,13 @@ Most election datasets have one column per party (e.g. \code{cdu}, \code{spd}, \
 that holds the party's vote share as a fraction of 1. The denominator depends on the file:
 \itemize{
 \item \strong{All voters, including those who cast an invalid vote:} \code{federal_muni_unharm},
-\code{federal_muni_unharm_proportional} and \code{federal_cty_unharm}. The vote count is
-\code{share * number_voters}; the share of valid votes is
-\code{share * number_voters / valid_votes}.
+\code{federal_muni_unharm_raked}, \code{federal_muni_unharm_proportional} and
+\code{federal_cty_unharm}. The vote count is \code{share * number_voters}; the share
+of valid votes is \code{share * number_voters / valid_votes}.
 \item \strong{Valid votes:} all other files with party shares, including the harmonized
 federal files (\code{federal_muni_harm_21}, \code{federal_muni_harm_25}, their
-\verb{_proportional} versions and \code{federal_cty_harm}) and all first-vote files
-(\verb{_first}), harmonized or not. The vote count is \code{share * valid_votes}.
+\verb{_raked} and \verb{_proportional} versions and \code{federal_cty_harm}) and all
+first-vote files (\verb{_first}), harmonized or not. The vote count is \code{share * valid_votes}.
 In many council elections voters have several votes, and \code{valid_votes} then
 counts votes, not voters. In Bayern and Rheinland-Pfalz the sources weight
 the votes of a ballot, so \code{valid_votes} there counts valid ballots.
@@ -70,7 +70,7 @@ is typically around 0.91 and ranges roughly from 0.78 to 0.97 across counties.
 For the full sum, add every party column, plus \code{other} where the file has it,
 and leave out columns that repeat other columns: \code{far_right}, \code{far_left},
 \code{far_left_w_linke}, and \code{cdu_csu} in files that also have \code{cdu} and \code{csu}.
-The sum is then about 1 in files based on valid votes. In the three files
+The sum is then about 1 in files based on valid votes. In the files
 based on all voters it is about \code{valid_votes / number_voters}; in
 \code{federal_cty_unharm} it falls below that in several elections from 1957 to
 1987, by up to 4\% of the national valid votes.

@@ -36,7 +36,7 @@ candidates <- subset(
   election_type == "federal" &
     geographic_level == "municipality" &
     boundary == "2025" &
-    !grepl("_(first|proportional)", data_name)
+    !grepl("_(first|proportional|raked)", data_name)
 )
 
 candidates[, c(
@@ -53,8 +53,9 @@ boundary vintage. An agent should record why that vintage matches the analysis.
 
 Federal municipal files also come as first-vote files (`_first`) and as
 `_proportional` files, which allocate joint mail-in votes by the rule of
-earlier releases (see `NEWS.md` for gerda 0.8.4). The filter above excludes
-them, so it selects the default second-vote file. Choose another version only
+earlier releases (see `NEWS.md` for gerda 0.8.4). The `_raked` files are the
+same as the default second-vote files. The filter above excludes all three
+groups, so it selects the default second-vote file. Choose another version only
 when the analysis calls for it, and record that choice.
 
 ## Download with errors enabled and save a project snapshot

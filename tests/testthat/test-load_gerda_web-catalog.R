@@ -31,6 +31,9 @@ catalog_datasets <- list(
         "federal_muni_unharm_proportional",
         "federal_muni_harm_21_proportional",
         "federal_muni_harm_25_proportional",
+        "federal_muni_unharm_raked",
+        "federal_muni_harm_21_raked",
+        "federal_muni_harm_25_raked",
         "federal_muni_unharm_first_proportional",
         "federal_muni_harm_21_first_proportional",
         "federal_muni_harm_25_first_proportional"

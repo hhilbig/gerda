@@ -16,13 +16,13 @@
 #' that holds the party's vote share as a fraction of 1. The denominator depends on the file:
 #'
 #' * **All voters, including those who cast an invalid vote:** `federal_muni_unharm`,
-#'   `federal_muni_unharm_proportional` and `federal_cty_unharm`. The vote count is
-#'   `share * number_voters`; the share of valid votes is
-#'   `share * number_voters / valid_votes`.
+#'   `federal_muni_unharm_raked`, `federal_muni_unharm_proportional` and
+#'   `federal_cty_unharm`. The vote count is `share * number_voters`; the share
+#'   of valid votes is `share * number_voters / valid_votes`.
 #' * **Valid votes:** all other files with party shares, including the harmonized
 #'   federal files (`federal_muni_harm_21`, `federal_muni_harm_25`, their
-#'   `_proportional` versions and `federal_cty_harm`) and all first-vote files
-#'   (`_first`), harmonized or not. The vote count is `share * valid_votes`.
+#'   `_raked` and `_proportional` versions and `federal_cty_harm`) and all
+#'   first-vote files (`_first`), harmonized or not. The vote count is `share * valid_votes`.
 #'   In many council elections voters have several votes, and `valid_votes` then
 #'   counts votes, not voters. In Bayern and Rheinland-Pfalz the sources weight
 #'   the votes of a ballot, so `valid_votes` there counts valid ballots.
@@ -41,7 +41,7 @@
 #' For the full sum, add every party column, plus `other` where the file has it,
 #' and leave out columns that repeat other columns: `far_right`, `far_left`,
 #' `far_left_w_linke`, and `cdu_csu` in files that also have `cdu` and `csu`.
-#' The sum is then about 1 in files based on valid votes. In the three files
+#' The sum is then about 1 in files based on valid votes. In the files
 #' based on all voters it is about `valid_votes / number_voters`; in
 #' `federal_cty_unharm` it falls below that in several elections from 1957 to
 #' 1987, by up to 4% of the national valid votes.
@@ -140,22 +140,6 @@ load_gerda_web <- function(file_name,
     )
 
     # Check if file_name is in data_dict
-
-    # The `_raked` federal files of gerda 0.8.3 became the default files in the
-    # December 2026 data release; load the default file instead.
-    if (file_name %in% c("federal_muni_unharm_raked",
-                         "federal_muni_harm_21_raked",
-                         "federal_muni_harm_25_raked")) {
-        new_name <- sub("_raked$", "", file_name)
-        warning(
-            "'", file_name, "' is no longer a separate dataset: since the December 2026 ",
-            "data release the default file '", new_name, "' uses the raked allocation ",
-            "of joint mail-in votes. Loading '", new_name, "' instead. The earlier ",
-            "rule is available as '", new_name, "_proportional'.",
-            call. = FALSE
-        )
-        file_name <- new_name
-    }
 
     if (!file_name %in% data_dictionary$data_name) {
         # Special handling for deprecated federal_muni_harm dataset

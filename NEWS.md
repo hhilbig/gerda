@@ -6,7 +6,8 @@ Follows the GERDA data updates of 8-23 December 2026. Downloads always return th
 
 * New dataset `municipal_lists_unharm`: every list in the Bayern council elections of 15 March 2020, with votes, vote share and seats (8,259 rows, 2,056 municipalities). It includes the local voter groups and joint lists that `municipal_unharm` pools in `other`. No other state or year is covered.
 * Corrected year ranges: `state_harm_21`, `state_harm_23` and `state_harm_25` cover 1946-2026 (listed as 1990-2026), and `county_elec_harm_21_muni` covers 1990-2026 (listed as 1991-2026). The legacy file `state_harm` covers 1990-2020 (listed as 1946-2025): 54 rows without a municipality code or any votes had stretched the range. All other year ranges match the published files of 2026-12-25.
-* The catalog now lists 59 datasets (was 58).
+* `federal_muni_unharm_raked`, `federal_muni_harm_21_raked` and `federal_muni_harm_25_raked` are listed again and load without a warning. They are the same files as `federal_muni_unharm`, `federal_muni_harm_21` and `federal_muni_harm_25`.
+* The catalog now lists 62 datasets (was 58).
 
 ## Bug fixes
 
@@ -16,7 +17,7 @@ Follows the GERDA data updates of 8-23 December 2026. Downloads always return th
 
 * The census examples in the README and vignettes stopped with an error, because a few municipalities in the election files have no code in the 2022 census. They now use `unmatched = "warn"`.
 * The main vignette now says that `county` is the 5-digit county code and that `federal_muni_raw` has no unique municipality-year key.
-* `?load_gerda_web` gave the wrong denominator for some federal vote shares (#4). Shares in `federal_muni_unharm`, `federal_muni_unharm_proportional` and `federal_cty_unharm` are based on all voters, including invalid votes: use `share * number_voters` for counts. The harmonized federal files and all first-vote files are based on valid votes: use `share * valid_votes`. The help page also corrects how to sum the party columns.
+* `?load_gerda_web` gave the wrong denominator for some federal vote shares (#4). Shares in `federal_muni_unharm`, `federal_muni_unharm_raked`, `federal_muni_unharm_proportional` and `federal_cty_unharm` are based on all voters, including invalid votes: use `share * number_voters` for counts. The harmonized federal files and all first-vote files are based on valid votes: use `share * valid_votes`. The help page also corrects how to sum the party columns.
 
 ## Changes in the data
 
