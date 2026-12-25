@@ -14,14 +14,19 @@ its signature.
 - `party_crosswalk()` gains three PolPaL ID destinations; the internal lookup
   table in `R/sysdata.rda` has 121 rows (was 117).
 - `?load_gerda_web` states the correct denominator of federal vote shares.
+- `add_gerda_census()` now merges county files whose 8-digit `ags` codes end in
+  `000` at the county level; before, most of their rows got missing values.
 
 ## Test environments
 
-- Local: macOS 26.6 (arm64), R 4.5.2 — `R CMD check --as-cran`: see below.
+- Local: macOS 26.6.2 (arm64), R 4.5.2 — `R CMD check --as-cran`, 2026-12-25.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes expected on CRAN.
+0 errors | 0 warnings | 1 note
+
+- "checking HTML version of manual": validation was skipped because the local
+  HTML Tidy is too old. This concerns the local machine, not the package.
 
 ## Network-dependent tests and examples
 

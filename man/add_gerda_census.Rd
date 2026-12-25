@@ -28,7 +28,10 @@ The function works with both municipality-level and county-level election data:
 \itemize{
 \item \strong{Municipality-level data}: Direct merge using 8-digit AGS codes
 \item \strong{County-level data}: Census data is aggregated to the county level
-(population-weighted means for shares, sums for counts) before merging
+(population-weighted means for shares, sums for counts) before merging.
+This includes files that store counties as 8-digit \code{ags} codes
+ending in \code{000}, such as \code{landrat_unharm} and
+\code{county_elec_harm_21_cty}
 }
 }
 \details{
@@ -36,7 +39,10 @@ The function works with both municipality-level and county-level election data:
 
 The input data must contain one of:
 \itemize{
-\item \code{ags}: 8-digit municipal code for municipality-level data
+\item \code{ags}: 8-digit municipal code for municipality-level data, or
+8-digit county codes ending in \code{000}. The codes are read as
+counties if all of them end in \code{000} and at least one is not a
+municipality in the census (independent cities are both)
 \item \code{county_code}: 5-digit county code for county-level data
 }
 }
@@ -76,6 +82,10 @@ muni_data <- load_gerda_web("federal_muni_harm_21") |>
 
 # County-level merge (aggregated from municipalities)
 county_data <- load_gerda_web("federal_cty_harm") |>
+  add_gerda_census()
+
+# County file that identifies counties by 8-digit codes ending in "000"
+landrat_data <- load_gerda_web("landrat_unharm") |>
   add_gerda_census()
 }
 

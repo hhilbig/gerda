@@ -143,19 +143,24 @@ silently drop rows with missing outcomes, treatments, identifiers, or years.
 The two enrichment helpers enforce a many-to-one left-join contract. They
 reject numeric or malformed geographic identifiers, duplicate reference keys,
 columns that would be overwritten, and any join that expands the input row
-count. Set `unmatched = "error"` in agent-run pipelines:
+count. In agent-run pipelines, set `unmatched = "error"` for INKAR and for
+harmonized county files. Use `"warn"` when adding the census to municipality
+files, because a few municipalities have no code in the 2022 census, and review
+the unmatched units:
 
 ```{r, eval = FALSE}
 enriched <- elections |>
   add_gerda_covariates(unmatched = "error") |>
-  add_gerda_census(unmatched = "error")
+  add_gerda_census(unmatched = "warn")
 
 join_report <- gerda_join_diagnostics(enriched)
 print(join_report)
 
 stopifnot(
   all(join_report$input_rows == join_report$output_rows),
-  all(join_report$unexpected_unmatched_rows == 0L)
+  all(join_report$unexpected_unmatched_rows[
+    join_report$helper == "add_gerda_covariates"
+  ] == 0L)
 )
 saveRDS(join_report, "data/derived/gerda_join_diagnostics.rds")
 ```

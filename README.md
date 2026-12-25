@@ -87,7 +87,7 @@ federal <- load_gerda_web(
   cache = TRUE
 ) |>
   add_gerda_covariates(unmatched = "error") |>
-  add_gerda_census(unmatched = "error")
+  add_gerda_census(unmatched = "warn")
 
 join_report <- gerda_join_diagnostics(federal)
 
@@ -96,7 +96,9 @@ stopifnot(
   nrow(federal) > 0,
   all(c("ags", "election_year") %in% names(federal)),
   all(join_report$input_rows == join_report$output_rows),
-  all(join_report$unexpected_unmatched_rows == 0L)
+  all(join_report$unexpected_unmatched_rows[
+    join_report$helper == "add_gerda_covariates"
+  ] == 0L)
 )
 ```
 
@@ -104,8 +106,10 @@ The join helpers require five-digit county codes and eight-digit municipality
 AGS codes to be character vectors, so lost leading zeros cannot pass silently.
 They also reject duplicate reference keys, output-column conflicts, and row
 expansion. INKAR years outside 1995--2023 are reported separately from
-unexpected unmatched keys. Use `unmatched = "error"` in unattended scripts and
-inspect `gerda_join_diagnostics()` immediately after joining.
+unexpected unmatched keys. A few municipalities in the election files have no
+code in the 2022 census, so the census step warns instead of stopping. Use
+`unmatched = "error"` for the other joins in unattended scripts and inspect
+`gerda_join_diagnostics()` immediately after joining.
 
 ## County covariates (INKAR, 1995–2023)
 

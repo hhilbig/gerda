@@ -51,15 +51,17 @@ that holds the party's vote share as a fraction of 1. The denominator depends on
 federal files (\code{federal_muni_harm_21}, \code{federal_muni_harm_25}, their
 \verb{_proportional} versions and \code{federal_cty_harm}) and all first-vote files
 (\verb{_first}), harmonized or not. The vote count is \code{share * valid_votes}.
-Where voters have several votes, as in many council elections, this counts
-votes, not voters.
+In many council elections voters have several votes, and \code{valid_votes} then
+counts votes, not voters. In Bayern and Rheinland-Pfalz the sources weight
+the votes of a ballot, so \code{valid_votes} there counts valid ballots.
 }
 
 Using \code{number_voters} with a harmonized federal file overstates vote counts:
 for the SPD in 2021, \code{federal_muni_harm_25} gives about 12.07 million votes
 instead of the official 11.96 million. \code{federal_muni_raw} holds vote
 counts, not shares. The \verb{_long} files have one row per party, with counts in
-\code{votes} and shares of valid votes in \code{vote_share}.
+\code{votes} and shares of valid votes in \code{vote_share}. \code{municipal_lists_unharm} has
+the same two columns, with one row per list and no \code{valid_votes} column.
 
 The shares of the major parties do not sum to 1, because smaller parties have
 their own columns and some files also have an \code{other} column. For example, in

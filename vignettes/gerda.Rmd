@@ -114,6 +114,7 @@ If you are using `add_gerda_covariates()` or `add_gerda_census()`, you can skip 
 | Dataset family | Geographic identifier and additional row keys | Time column |
 |---|---|---|
 | `municipal_unharm`, `municipal_harm*`, `state_*`, `federal_muni_*`, `european_muni_*` | `ags` (8-digit municipality) | `election_year` (+ `election_date` where available) |
+| `federal_muni_raw` | No unique municipality-year key: mail-in districts have their own rows | `election_year` |
 | `municipal_lists_unharm` | `ags` + `list_nr` (one row per list; Bayern 2020 only) | `election_year`, `election_date` |
 | `federal_muni_*_first` | `ags` + `wkr_nr` (a municipality split between constituencies has one row per constituency) | `election_year` |
 | `mayoral_unharm`, `mayoral_harm` | `ags`; `round` distinguishes first and runoff rounds | `election_year`, `election_date` |
@@ -142,7 +143,7 @@ Three things to watch for when joining manually:
 
 - `gerda_covariates()` uses `year`, not `election_year`. If you merge it directly into federal election data, you need a rename: `by = c("county_code" = "county_code", "election_year" = "year")`.
 - Keep AGS and Wahlkreis identifiers as character strings so leading zeros are preserved.
-- On municipal-level files, the `county` column is a county name or partial code, not the 5-digit AGS-based county code. Use `substr(ags, 1, 5)` to extract the county key when you want to join against county-level data.
+- On municipal-level files, the `county` column is the 5-digit county code. Where a file has no such column, `substr(ags, 1, 5)` gives the same key for joins against county-level data.
 
 ## County-Level Covariates
 
@@ -237,7 +238,7 @@ Coverage varies by variable: core indicators (demographics, economy, labor marke
 
 ## Census 2022 Data
 
-The `gerda` package includes municipality-level data from the German Census 2022 (Zensus 2022). This cross-sectional snapshot covers approximately 10,800 municipalities and can be merged with any GERDA election dataset.
+The `gerda` package includes municipality-level data from the German Census 2022 (Zensus 2022). This cross-sectional snapshot covers approximately 10,800 municipalities and can be merged with GERDA datasets that identify municipalities or counties (`ags` or `county_code`), but not with the constituency files.
 
 The main advantage of this covariate data is that it is observed at the municipal level (unlike the county-level INKAR data). This allows for more fine-grained analyses of local election outcomes. However, the census is a single time point (2022), so it does not vary across election years. This means that the resulting merged dataset will have time-invariant covariates, i.e. each municipality receives the same census values for all election years. Users should not conduct analyses that rely on over-time variation in these covariates.
 
@@ -246,13 +247,14 @@ The main advantage of this covariate data is that it is observed at the municipa
 ```{r, eval=FALSE}
 library(gerda)
 
-# Add census data to municipal-level elections
+# Add census data to municipal-level elections. A few municipalities have no
+# code in the 2022 census, so this warns instead of stopping.
 muni_merged <- load_gerda_web(
   "federal_muni_harm_21",
   on_error = "stop",
   cache = TRUE
 ) |>
-  add_gerda_census(unmatched = "error")
+  add_gerda_census(unmatched = "warn")
 
 # Also works with county-level data (aggregated from municipalities)
 county_merged <- load_gerda_web(

@@ -23,14 +23,16 @@
 #'   federal files (`federal_muni_harm_21`, `federal_muni_harm_25`, their
 #'   `_proportional` versions and `federal_cty_harm`) and all first-vote files
 #'   (`_first`), harmonized or not. The vote count is `share * valid_votes`.
-#'   Where voters have several votes, as in many council elections, this counts
-#'   votes, not voters.
+#'   In many council elections voters have several votes, and `valid_votes` then
+#'   counts votes, not voters. In Bayern and Rheinland-Pfalz the sources weight
+#'   the votes of a ballot, so `valid_votes` there counts valid ballots.
 #'
 #' Using `number_voters` with a harmonized federal file overstates vote counts:
 #' for the SPD in 2021, `federal_muni_harm_25` gives about 12.07 million votes
 #' instead of the official 11.96 million. `federal_muni_raw` holds vote
 #' counts, not shares. The `_long` files have one row per party, with counts in
-#' `votes` and shares of valid votes in `vote_share`.
+#' `votes` and shares of valid votes in `vote_share`. `municipal_lists_unharm` has
+#' the same two columns, with one row per list and no `valid_votes` column.
 #'
 #' The shares of the major parties do not sum to 1, because smaller parties have
 #' their own columns and some files also have an `other` column. For example, in

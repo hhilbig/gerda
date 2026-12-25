@@ -5,19 +5,26 @@ Follows the GERDA data updates of 8-23 December 2026. Downloads always return th
 ## Catalog
 
 * New dataset `municipal_lists_unharm`: every list in the Bayern council elections of 15 March 2020, with votes, vote share and seats (8,259 rows, 2,056 municipalities). It includes the local voter groups and joint lists that `municipal_unharm` pools in `other`. No other state or year is covered.
-* Corrected year ranges: `state_harm_21`, `state_harm_23` and `state_harm_25` cover 1946-2026 (listed as 1990-2026), and `county_elec_harm_21_muni` covers 1990-2026 (listed as 1991-2026). All other year ranges were compared with the published files on 2026-12-25 and are correct.
+* Corrected year ranges: `state_harm_21`, `state_harm_23` and `state_harm_25` cover 1946-2026 (listed as 1990-2026), and `county_elec_harm_21_muni` covers 1990-2026 (listed as 1991-2026). The legacy file `state_harm` covers 1990-2020 (listed as 1946-2025): 54 rows without a municipality code or any votes had stretched the range. All other year ranges match the published files of 2026-12-25.
 * The catalog now lists 59 datasets (was 58).
+
+## Bug fixes
+
+* `add_gerda_census()` now recognizes county files that store the county as an 8-digit `ags` ending in `000`. It read them as municipality files, so 2,030 of 2,595 rows of `county_elec_harm_21_cty` and all rows of `landrat_unharm` got missing census values, with a warning. Twenty counties in `landrat_unharm` that no longer existed in 2022 still have no match. Results for municipality files do not change.
 
 ## Documentation
 
+* The census examples in the README and vignettes stopped with an error, because a few municipalities in the election files have no code in the 2022 census. They now use `unmatched = "warn"`.
+* The main vignette now says that `county` is the 5-digit county code and that `federal_muni_raw` has no unique municipality-year key.
 * `?load_gerda_web` gave the wrong denominator for some federal vote shares (#4). Shares in `federal_muni_unharm`, `federal_muni_unharm_proportional` and `federal_cty_unharm` are based on all voters, including invalid votes: use `share * number_voters` for counts. The harmonized federal files and all first-vote files are based on valid votes: use `share * valid_votes`. The help page also corrects how to sum the party columns.
 
 ## Changes in the data
 
 * State: before 1990 the harmonized files cover West Germany only, and ten elections in `state_unharm` are left out (Nordrhein-Westfalen 1947-1970, Saarland 1970 and 1975, Hamburg June 1982). Berlin and Mecklenburg-Vorpommern 2026 are added to the municipality and constituency files.
 * State constituencies: `ltw_wkr_unharm` has 380 columns (was 460). 83 columns named after single independent candidates are now pooled in `eb`; code that selects those columns needs updating.
-* Municipal councils and Kreistag: added elections before 1990 in Nordrhein-Westfalen, Baden-Württemberg and Schleswig-Holstein, and Rheinland-Pfalz 2024. `municipal_unharm` has party seats for Bayern 1996-2020 and Sachsen 2024.
+* Municipal councils and Kreistag: added elections before 1990 in Nordrhein-Westfalen, Baden-Württemberg and Schleswig-Holstein, and Rheinland-Pfalz 2024. The elections before 1990 are in the unharmonized files only. `municipal_unharm` has party seats for Bayern 1996-2020 and Sachsen 2024.
 * Mayors and Landräte: added Nordrhein-Westfalen 1999-2004, Sachsen 2025 and further elections of 2026. Some added rows have no candidate names.
+* Corrected results: votes of DIE FRANKEN in Hof, Feucht and Roth (2014 and 2020) are no longer counted as votes of Die Linke; Stadt Bremen and Bremerhaven have official ballot counts for 1947-1995; Bremerhaven 2007 has the final result after the recount; and Hessen state elections of 1970, 1974 and 1978 include postal votes in the harmonized files.
 
 # gerda 0.8.4
 

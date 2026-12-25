@@ -114,3 +114,54 @@ test_that("add_gerda_census prefers ags over county_code when both present", {
   # Should use ags and emit a message
   expect_message(add_gerda_census(both_data), "Using 'ags'")
 })
+
+test_that("add_gerda_census treats 8-digit county codes as counties", {
+  census <- gerda_census()
+  counties <- setdiff(
+    unique(substr(census$ags, 1, 5)),
+    substr(census$ags[endsWith(census$ags, "000")], 1, 5)
+  )[1:3]
+  city <- census$ags[endsWith(census$ags, "000")][1]
+  codes <- c(paste0(counties, "000"), city)
+
+  by_county_code <- suppressMessages(add_gerda_census(
+    data.frame(county_code = substr(codes, 1, 5)),
+    unmatched = "error"
+  ))
+  census_cols <- grep("_census22$", names(census), value = TRUE)
+
+  # Only `ags`, as in landrat_unharm
+  only_ags <- suppressMessages(add_gerda_census(
+    data.frame(ags = codes, election_year = 2021),
+    unmatched = "error"
+  ))
+  expect_equal(only_ags[census_cols], by_county_code[census_cols])
+  expect_false("county_code" %in% names(only_ags))
+  expect_equal(gerda_join_diagnostics(only_ags)$data_level, "county")
+
+  # `ags` and `county_code`, as in county_elec_harm_21_cty; missing codes stay
+  # unmatched
+  both <- suppressMessages(add_gerda_census(
+    data.frame(ags = c(codes, NA), county_code = c(substr(codes, 1, 5), NA)),
+    unmatched = "ignore"
+  ))
+  expect_equal(both[seq_along(codes), census_cols], by_county_code[census_cols])
+  expect_true(is.na(both$population_census22[length(codes) + 1]))
+})
+
+test_that("add_gerda_census keeps the municipality merge for independent cities", {
+  census <- gerda_census()
+  cities <- census$ags[endsWith(census$ags, "000")]
+  result <- add_gerda_census(data.frame(ags = cities), unmatched = "error")
+
+  expect_equal(gerda_join_diagnostics(result)$data_level, "municipality")
+  expect_equal(result$population_census22,
+               census$population_census22[match(cities, census$ags)])
+
+  # One other municipality is enough to rule out a county file
+  other <- census$ags[!endsWith(census$ags, "000")][1]
+  mixed <- suppressWarnings(
+    add_gerda_census(data.frame(ags = c(other, "01051000")))
+  )
+  expect_equal(gerda_join_diagnostics(mixed)$data_level, "municipality")
+})

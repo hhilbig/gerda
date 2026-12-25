@@ -83,7 +83,10 @@ gerda_census_codebook <- function() {
 #' \itemize{
 #'   \item \strong{Municipality-level data}: Direct merge using 8-digit AGS codes
 #'   \item \strong{County-level data}: Census data is aggregated to the county level
-#'         (population-weighted means for shares, sums for counts) before merging
+#'         (population-weighted means for shares, sums for counts) before merging.
+#'         This includes files that store counties as 8-digit \code{ags} codes
+#'         ending in \code{000}, such as \code{landrat_unharm} and
+#'         \code{county_elec_harm_21_cty}
 #' }
 #'
 #' @param election_data A data frame containing GERDA election data. Must contain
@@ -100,7 +103,10 @@ gerda_census_codebook <- function() {
 #' ## Required Columns
 #' The input data must contain one of:
 #' \itemize{
-#'   \item \code{ags}: 8-digit municipal code for municipality-level data
+#'   \item \code{ags}: 8-digit municipal code for municipality-level data, or
+#'         8-digit county codes ending in \code{000}. The codes are read as
+#'         counties if all of them end in \code{000} and at least one is not a
+#'         municipality in the census (independent cities are both)
 #'   \item \code{county_code}: 5-digit county code for county-level data
 #' }
 #'
@@ -135,6 +141,10 @@ gerda_census_codebook <- function() {
 #'
 #' # County-level merge (aggregated from municipalities)
 #' county_data <- load_gerda_web("federal_cty_harm") |>
+#'   add_gerda_census()
+#'
+#' # County file that identifies counties by 8-digit codes ending in "000"
+#' landrat_data <- load_gerda_web("landrat_unharm") |>
 #'   add_gerda_census()
 #' }
 #'
@@ -180,7 +190,15 @@ add_gerda_census <- function(election_data, unmatched = "warn") {
     dplyr::select(-dplyr::any_of("municipality_name"))
   input_rows <- nrow(election_data)
 
-  if (has_ags) {
+  # Some county files store the county as an 8-digit code ending in "000".
+  # Independent cities have such codes too, but are municipalities in the
+  # census, so data holding only them stay on the municipality merge.
+  ags_codes <- if (has_ags) unique(stats::na.omit(election_data$ags)) else character()
+  ags_is_county <- length(ags_codes) > 0 &&
+    all(endsWith(ags_codes, "000")) &&
+    !all(ags_codes %in% census$ags)
+
+  if (has_ags && !ags_is_county) {
     # Municipality-level: direct merge on AGS
     if (has_county_code) {
       message("Both 'ags' and 'county_code' found. Using 'ags' for municipality-level merge.")
@@ -200,6 +218,9 @@ add_gerda_census <- function(election_data, unmatched = "warn") {
 
   } else {
     # County-level: aggregate census to county, then merge
+    if (ags_is_county) {
+      message("All 'ags' codes end in '000'. Treating them as county codes.")
+    }
     message(
       "Aggregating municipality-level census data to county level.\n",
       "Share variables are population-weighted means; counts are sums."
@@ -232,17 +253,26 @@ add_gerda_census <- function(election_data, unmatched = "warn") {
     validate_gerda_join_key(
       census_county, "county_code", "County-aggregated GERDA Census 2022"
     )
+    if (ags_is_county) {
+      census_county <- census_county %>%
+        dplyr::mutate(county_code = paste0(county_code, "000")) %>%
+        dplyr::rename(ags = county_code)
+    }
     assert_no_gerda_join_conflicts(
-      election_data, census_county, "county_code", "add_gerda_census"
+      election_data, census_county, identifier_name, "add_gerda_census"
     )
     matched <- gerda_match_keys(
-      election_data, census_county, "county_code", "county_code"
+      election_data, census_county, identifier_name, identifier_name
     )
-    missing_keys <- !stats::complete.cases(election_data["county_code"])
+    missing_keys <- !stats::complete.cases(election_data[identifier_name])
 
     result <- election_data %>%
-      dplyr::left_join(census_county, by = "county_code")
-    report_keys <- "county_code = county_code"
+      dplyr::left_join(census_county, by = identifier_name)
+    report_keys <- if (ags_is_county) {
+      "ags = county_code + \"000\""
+    } else {
+      "county_code = county_code"
+    }
     data_level <- "county"
   }
 

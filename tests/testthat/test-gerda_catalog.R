@@ -80,12 +80,13 @@ test_that("gerda_data_list() exposes structured metadata columns", {
 })
 
 test_that("catalog year ranges match the files (pinned 2026-12-25)", {
-    # Ranges read from each file's election_year on 2026-12-25. Update this
+    # Ranges read from each file's election_year on 2026-12-25, without rows that
+    # have no geographic code (state_harm has 54 empty ones). Update this
     # table, and the matching description text, when upstream coverage changes.
     expected <- list(
         municipal_unharm = c(1969, 2026), municipal_harm = c(1990, 2026),
         municipal_harm_25 = c(1969, 2026),
-        state_unharm = c(1946, 2026), state_harm = c(1946, 2025),
+        state_unharm = c(1946, 2026), state_harm = c(1990, 2020),
         state_harm_21 = c(1946, 2026), state_harm_23 = c(1946, 2026),
         state_harm_25 = c(1946, 2026),
         federal_cty_unharm = c(1953, 2025), federal_cty_harm = c(1990, 2025),
@@ -141,6 +142,9 @@ test_that("catalog year ranges match the published files", {
         d <- load_gerda_web(cat$data_name[i], file_format = "rds", on_error = "stop")
         ycol <- intersect(c("election_year", "year"), names(d))[1]
         if (is.na(ycol)) next
+        # Rows without a geographic code hold no results.
+        id <- intersect(c("ags", "county_code", "county", "wkr_nr"), names(d))[1]
+        if (!is.na(id)) d <- d[!is.na(d[[id]]), ]
         yrs <- range(as.integer(d[[ycol]]), na.rm = TRUE)
         expect_equal(yrs, c(cat$year_start[i], cat$year_end[i]),
                      label = cat$data_name[i])
