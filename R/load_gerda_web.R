@@ -12,15 +12,37 @@
 #' @param refresh Logical; if `TRUE`, ignore any cached copy and force a fresh download (updating the cache when `cache = TRUE`). Default is `FALSE`.
 #'
 #' @section Vote-share columns:
-#' Election datasets expose one column per party (e.g. `cdu`, `spd`, `gruene`, `afd`).
-#' These columns hold the party's share of valid votes and are expressed as
-#' fractions of 1. They do **not** sum to 1 across the named major parties:
-#' the remainder is held by smaller parties with their own columns and, at
-#' the tail, an `other` category. For example, in `federal_cty_harm` for 2021,
-#' `cdu + csu + spd + gruene + fdp + linke_pds + afd` is typically around
-#' 0.91 and ranges roughly 0.78 to 0.97 across counties. To reconstruct a
-#' full 1.0 share, include every party column or use `other` together with
-#' turnout and invalid-vote columns.
+#' Most election datasets have one column per party (e.g. `cdu`, `spd`, `gruene`, `afd`)
+#' that holds the party's vote share as a fraction of 1. The denominator depends on the file:
+#'
+#' * **All voters, including those who cast an invalid vote:** `federal_muni_unharm`,
+#'   `federal_muni_unharm_proportional` and `federal_cty_unharm`. The vote count is
+#'   `share * number_voters`; the share of valid votes is
+#'   `share * number_voters / valid_votes`.
+#' * **Valid votes:** all other files with party shares, including the harmonized
+#'   federal files (`federal_muni_harm_21`, `federal_muni_harm_25`, their
+#'   `_proportional` versions and `federal_cty_harm`) and all first-vote files
+#'   (`_first`), harmonized or not. The vote count is `share * valid_votes`.
+#'   Where voters have several votes, as in many council elections, this counts
+#'   votes, not voters.
+#'
+#' Using `number_voters` with a harmonized federal file overstates vote counts:
+#' for the SPD in 2021, `federal_muni_harm_25` gives about 12.07 million votes
+#' instead of the official 11.96 million. `federal_muni_raw` holds vote
+#' counts, not shares. The `_long` files have one row per party, with counts in
+#' `votes` and shares of valid votes in `vote_share`.
+#'
+#' The shares of the major parties do not sum to 1, because smaller parties have
+#' their own columns and some files also have an `other` column. For example, in
+#' `federal_cty_harm` for 2021, `cdu + csu + spd + gruene + fdp + linke_pds + afd`
+#' is typically around 0.91 and ranges roughly from 0.78 to 0.97 across counties.
+#' For the full sum, add every party column, plus `other` where the file has it,
+#' and leave out columns that repeat other columns: `far_right`, `far_left`,
+#' `far_left_w_linke`, and `cdu_csu` in files that also have `cdu` and `csu`.
+#' The sum is then about 1 in files based on valid votes. In the three files
+#' based on all voters it is about `valid_votes / number_voters`; in
+#' `federal_cty_unharm` it falls below that in several elections from 1957 to
+#' 1987, by up to 4% of the national valid votes.
 #'
 #' @return A tibble containing the loaded data, or NULL if the data could not be loaded.
 #'

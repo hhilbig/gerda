@@ -113,7 +113,8 @@ If you are using `add_gerda_covariates()` or `add_gerda_census()`, you can skip 
 
 | Dataset family | Geographic identifier and additional row keys | Time column |
 |---|---|---|
-| `municipal_*`, `state_*`, `federal_muni_*`, `european_muni_*` | `ags` (8-digit municipality) | `election_year` (+ `election_date` where available) |
+| `municipal_unharm`, `municipal_harm*`, `state_*`, `federal_muni_*`, `european_muni_*` | `ags` (8-digit municipality) | `election_year` (+ `election_date` where available) |
+| `municipal_lists_unharm` | `ags` + `list_nr` (one row per list; Bayern 2020 only) | `election_year`, `election_date` |
 | `federal_muni_*_first` | `ags` + `wkr_nr` (a municipality split between constituencies has one row per constituency) | `election_year` |
 | `mayoral_unharm`, `mayoral_harm` | `ags`; `round` distinguishes first and runoff rounds | `election_year`, `election_date` |
 | `mayoral_candidates` | `ags` + candidate; first- and second-round results are stored in separate columns | `election_year`, `election_date`, `election_date_sw` |

@@ -1,11 +1,11 @@
 # GERDA: German Election Data for R
 
-This R package provides data on German elections since 1945, together with helpers for merging socioeconomic covariates. Its downloadable catalog contains 58 datasets covering:
+This R package provides data on German elections since 1945, together with helpers for merging socioeconomic covariates. Its downloadable catalog contains 59 datasets covering:
 
 - federal elections at the municipality level (1980–2025; second votes, and first votes except 1987) and the county level (1953–2025)
 - federal elections at the constituency (Wahlkreis) level (1949–2025), plus a 2021→2025 constituency crosswalk
-- state (Landtag) elections at the municipality level (1946–2026; harmonized files 1990–2026) and the constituency (Wahlkreis) level (1980–2026)
-- local (municipal) elections (1969–2026), unharmonized and harmonized; the unharmonized file includes council seat counts
+- state (Landtag) elections at the municipality level (1946–2026, unharmonized and harmonized) and the constituency (Wahlkreis) level (1980–2026)
+- local (municipal) elections (1969–2026), unharmonized and harmonized; the unharmonized file includes council seat counts; for Bayern 2020 also every single list with votes and seats
 - county (Kreistag) elections (1948–2026), plus a county council seat composition panel (2008–2025)
 - European Parliament elections at the municipal level (2009–2024)
 - mayoral elections (1945–2026): results, candidates, and person- and municipality-level panels

@@ -6,7 +6,8 @@ catalog_datasets <- list(
     municipal = c(
         "municipal_unharm",
         "municipal_harm",
-        "municipal_harm_25"
+        "municipal_harm_25",
+        "municipal_lists_unharm"
     ),
     state = c(
         "state_unharm",

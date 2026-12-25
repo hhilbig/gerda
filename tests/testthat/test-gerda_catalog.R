@@ -4,7 +4,7 @@
 test_that("gerda_catalog() has the expected shape", {
     cat <- gerda_catalog()
     expect_s3_class(cat, "data.frame")
-    expect_equal(nrow(cat), 58)
+    expect_equal(nrow(cat), 59)
     expect_setequal(
         colnames(cat),
         c("data_name", "description", "path", "election_type",
@@ -79,18 +79,18 @@ test_that("gerda_data_list() exposes structured metadata columns", {
     expect_false("path" %in% colnames(dl))
 })
 
-test_that("catalog year ranges match the files (pinned 2026-11-06)", {
-    # Ranges read from each file's election_year on 2026-11-06. Update this
+test_that("catalog year ranges match the files (pinned 2026-12-25)", {
+    # Ranges read from each file's election_year on 2026-12-25. Update this
     # table, and the matching description text, when upstream coverage changes.
     expected <- list(
         municipal_unharm = c(1969, 2026), municipal_harm = c(1990, 2026),
         municipal_harm_25 = c(1969, 2026),
         state_unharm = c(1946, 2026), state_harm = c(1946, 2025),
-        state_harm_21 = c(1990, 2026), state_harm_23 = c(1990, 2026),
-        state_harm_25 = c(1990, 2026),
+        state_harm_21 = c(1946, 2026), state_harm_23 = c(1946, 2026),
+        state_harm_25 = c(1946, 2026),
         federal_cty_unharm = c(1953, 2025), federal_cty_harm = c(1990, 2025),
         county_elec_unharm = c(1948, 2026), county_elec_harm_21_cty = c(1990, 2026),
-        county_elec_harm_21_muni = c(1991, 2026),
+        county_elec_harm_21_muni = c(1990, 2026),
         european_muni_unharm = c(2009, 2024), european_muni_harm = c(2009, 2024),
         mayoral_unharm = c(1945, 2026), mayoral_harm = c(1945, 2026),
         mayoral_candidates = c(1945, 2026), mayor_panel = c(1945, 2026),
@@ -106,6 +106,18 @@ test_that("catalog year ranges match the files (pinned 2026-11-06)", {
         expect_true(grepl(paste0(expected[[nm]][1], "-", expected[[nm]][2]),
                           row$description, fixed = TRUE), label = nm)
     }
+})
+
+test_that("municipal_lists_unharm is cataloged as Bayern 2020 only", {
+    cat <- gerda_catalog()
+    row <- cat[cat$data_name == "municipal_lists_unharm", ]
+    expect_equal(nrow(row), 1)
+    expect_equal(row$path, "municipal_elections/final/municipal_lists_unharm")
+    expect_equal(c(row$year_start, row$year_end), c(2020L, 2020L))
+    expect_equal(row$boundary, "unharmonized")
+    expect_equal(row$formats, "csv,rds")
+    expect_match(row$description, "2020", fixed = TRUE)
+    expect_match(row$description, "Bayern", fixed = TRUE)
 })
 
 test_that("year ranges in descriptions agree with year_start/year_end", {

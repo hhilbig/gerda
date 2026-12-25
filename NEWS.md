@@ -1,3 +1,24 @@
+# gerda 0.8.5
+
+Follows the GERDA data updates of 8-23 December 2026. Downloads always return the current files, so the data changes below also reach earlier package versions.
+
+## Catalog
+
+* New dataset `municipal_lists_unharm`: every list in the Bayern council elections of 15 March 2020, with votes, vote share and seats (8,259 rows, 2,056 municipalities). It includes the local voter groups and joint lists that `municipal_unharm` pools in `other`. No other state or year is covered.
+* Corrected year ranges: `state_harm_21`, `state_harm_23` and `state_harm_25` cover 1946-2026 (listed as 1990-2026), and `county_elec_harm_21_muni` covers 1990-2026 (listed as 1991-2026). All other year ranges were compared with the published files on 2026-12-25 and are correct.
+* The catalog now lists 59 datasets (was 58).
+
+## Documentation
+
+* `?load_gerda_web` gave the wrong denominator for some federal vote shares (#4). Shares in `federal_muni_unharm`, `federal_muni_unharm_proportional` and `federal_cty_unharm` are based on all voters, including invalid votes: use `share * number_voters` for counts. The harmonized federal files and all first-vote files are based on valid votes: use `share * valid_votes`. The help page also corrects how to sum the party columns.
+
+## Changes in the data
+
+* State: before 1990 the harmonized files cover West Germany only, and ten elections in `state_unharm` are left out (Nordrhein-Westfalen 1947-1970, Saarland 1970 and 1975, Hamburg June 1982). Berlin and Mecklenburg-Vorpommern 2026 are added to the municipality and constituency files.
+* State constituencies: `ltw_wkr_unharm` has 380 columns (was 460). 83 columns named after single independent candidates are now pooled in `eb`; code that selects those columns needs updating.
+* Municipal councils and Kreistag: added elections before 1990 in Nordrhein-Westfalen, Baden-Württemberg and Schleswig-Holstein, and Rheinland-Pfalz 2024. `municipal_unharm` has party seats for Bayern 1996-2020 and Sachsen 2024.
+* Mayors and Landräte: added Nordrhein-Westfalen 1999-2004, Sachsen 2025 and further elections of 2026. Some added rows have no candidate names.
+
 # gerda 0.8.4
 
 Follows the December 2026 GERDA data release.
